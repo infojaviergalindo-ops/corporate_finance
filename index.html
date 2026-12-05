@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Finance Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Corporate Finance Lab</h1>
+    <p class="course">Corporate Finance I • Practice tasks for the exam</p>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Task settings">
+      <label>Up to level
+        <select id="level">
+          <option value="1">Level 1: Basic formulas</option>
+          <option value="2" selected>Level 2: Valuation and projects</option>
+          <option value="3">Level 3: Advanced (APV, default, events)</option>
+        </select>
+      </label>
+      <label>Topic
+        <select id="topic"></select>
+      </label>
+      <button type="button" id="btn-new">New task</button>
+    </section>
+
+    <section class="card" id="task" aria-live="polite"></section>
+
+    <section class="card stats" aria-label="Statistics">
+      <div class="stats-head">
+        <h2>Statistics</h2>
+        <p id="totals" class="muted"></p>
+      </div>
+      <ul id="by-topic" class="by-topic"></ul>
+      <div class="stats-actions">
+        <label class="save">
+          <input type="checkbox" id="save">
+          Save my progress
+        </label>
+        <button type="button" id="btn-reset">Reset statistics</button>
+      </div>
+      <p class="muted small">Turn on to save your progress across sessions. It is stored only in this browser (localStorage) and never sent anywhere. Turn off to delete it.</p>
+    </section>
+
+    <details class="card rules">
+      <summary>Formula sheet</summary>
+      <ul>
+        <li><strong>WACC</strong> = (E/V)·r_E + (D/V)·r_D·(1 − τ)</li>
+        <li><strong>CAPM</strong> r_E = r_F + β_E·(E[r_M] − r_F)</li>
+        <li><strong>Relevering</strong> β_E = (OA/E)·β_OA − (D/E)·β_D + (TXS/E)·β_TXS</li>
+        <li><strong>DuPont</strong> ROE = net margin × asset turnover × (Assets/E)</li>
+        <li><strong>NPV</strong> = −I₀ + Σ CF_t / (1 + r)^t; IRR is the r with NPV = 0</li>
+        <li><strong>APV</strong> V_L = V_U + PV(tax shields); with permanent fixed debt, PV(TS) = τ·D</li>
+        <li><strong>Gordon growth</strong> V = FCF₁ / (WACC − g); equity = V − D</li>
+        <li><strong>Expected return on debt</strong> r_D = (1 + y)·(1 − p·LGD) − 1</li>
+        <li><strong>Residual income</strong> RI_t = NI_t − r_E·BV_(t−1); constant RI: V = BV₀ + RI / r_E</li>
+        <li><strong>Event study</strong> CAR = Σ AR_t; t = CAR / (σ·√d)</li>
+      </ul>
+      <p class="muted small">Check every formula against the lecture slides. Rates are shown with four decimals, other results with two.</p>
+    </details>
+  </main>
+
+  <footer>
+    <p>Practice aid only. Errors cannot be ruled out. In case of doubt, the lecture materials apply.</p>
+    <p>Layout inspired by <a href="https://ledgerlab.tillmuenster.com/" target="_blank" rel="noopener">Ledger Lab</a> by Till Muenster (University of Mannheim).</p>
+  </footer>
+
+  <script src="tasks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
